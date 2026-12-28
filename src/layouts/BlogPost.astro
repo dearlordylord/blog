@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import LlmLabel from "../components/LlmLabel.astro";
 import DateC from "../components/Date.astro";
 import Layout from "./Base.astro";
 import { buildOGURL } from '../utils';
@@ -17,6 +18,7 @@ const metadataImage = opengraphImage || buildOGURL(Astro.url, slug);
 <Layout title={title} description={undefined} opengraphImage={metadataImage} opengraphImageAlt={opengraphImageAlt || title} >
     <article class="flex w-full flex-col items-center gap-6">
       {title && <h1 class="text-center text-4xl font-bold">{title}</h1>}
+      {Astro.props.llmGenerated && <LlmLabel />}
       {subtitle && <p class="text-center text-2xl text-slate-11">{subtitle}</p>}
         {opengraphImage && <img
                 src={opengraphImage}

@@ -17,6 +17,7 @@ export async function GET(context) {
     trailingSlash: false,
     items: posts.map((post) => ({
       ...post.data,
+      title: post.data.llmGenerated ? `[LLM-generated] ${post.data.title}` : post.data.title,
       pubDate: post.data.published,
       link: `/blog/${post.id.replace(/\.(md|mdx)$/, "")}/`,
       // Note: this will not process components or JSX expressions in MDX files.

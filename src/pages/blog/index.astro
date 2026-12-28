@@ -1,5 +1,6 @@
 ---
 import { SITE_TITLE, SITE_DESCRIPTION } from "../../constants";
+import LlmLabel from "../../components/LlmLabel.astro";
 import Layout from "../../layouts/Base.astro";
 import { getCollection } from "astro:content";
 
@@ -36,7 +37,7 @@ const posts = (await getCollection("blog"))
               class="flex space-x-1"
             >
               <p>→</p>
-              <p>{post.data.title}</p>
+              <p>{post.data.title} {post.data.llmGenerated && <LlmLabel />}</p>
               <p class="text-slate-8 whitespace-nowrap">
                 · {countWords(post.body).toLocaleString()} words
               </p>
